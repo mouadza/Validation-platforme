@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:16-alpine
+    restart: unless-stopped
     env_file:
       - ./Backend/.env
     ports:
@@ -15,12 +16,13 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management-alpine
+    restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: "validation"
       RABBITMQ_DEFAULT_PASS: "validation_rabbitmq"
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -31,8 +33,9 @@ services:
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -40,15 +43,16 @@ services:
       retries: 5
 
   backend:
+    restart: unless-stopped
     build:
       context: ./Backend
     env_file:
       - ./Backend/.env
     environment:
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1],backend"
-      FRONTEND_URL: "http://localhost:5173"
-      CORS_ALLOWED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
-      CSRF_TRUSTED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1],backend,B1270674,${LAN_HOST:-localhost}"
+      FRONTEND_URL: "http://${LAN_HOST:-localhost}:5173"
+      CORS_ALLOWED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
+      CSRF_TRUSTED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
       DB_ENGINE: "postgresql"
       DB_HOST: "db"
       DB_PORT: "5432"
@@ -59,6 +63,11 @@ services:
       CELERY_RESULT_BACKEND: "redis://redis:6379/1"
       REDIS_CACHE_URL: "redis://redis:6379/2"
       CELERY_EMAIL_ASYNC: "false"
+      CELERY_LOGIN_EMAIL_ASYNC: "true"
+      CELERY_LOGIN_EMAIL_QUEUE: "email_high"
+      ASSISTANT_LLM_HOST: "http://host.docker.internal:11434"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       db:
         condition: service_healthy
@@ -67,22 +76,23 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - backend_media:/app/gammes
       - backend_static:/app/staticfiles
 
   celery:
+    restart: unless-stopped
     build:
       context: ./Backend
-    command: celery -A validationplateform worker -l info
+    command: celery -A validation_platform worker -l info
     env_file:
       - ./Backend/.env
     environment:
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1],backend"
-      FRONTEND_URL: "http://localhost:5173"
-      CORS_ALLOWED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
-      CSRF_TRUSTED_ORIGINS: "http://localhost:5173,http://127.0.0.1:5173"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1],backend,B1270674,${LAN_HOST:-localhost}"
+      FRONTEND_URL: "http://${LAN_HOST:-localhost}:5173"
+      CORS_ALLOWED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
+      CSRF_TRUSTED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
       DB_ENGINE: "postgresql"
       DB_HOST: "db"
       DB_PORT: "5432"
@@ -93,6 +103,47 @@ services:
       CELERY_RESULT_BACKEND: "redis://redis:6379/1"
       REDIS_CACHE_URL: "redis://redis:6379/2"
       CELERY_EMAIL_ASYNC: "false"
+      CELERY_LOGIN_EMAIL_ASYNC: "true"
+      CELERY_LOGIN_EMAIL_QUEUE: "email_high"
+      RUN_DJANGO_SETUP: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    volumes:
+      - backend_media:/app/gammes
+      - backend_static:/app/staticfiles
+
+  celery_email:
+    restart: unless-stopped
+    build:
+      context: ./Backend
+    command: celery -A validation_platform worker -l info -Q email,email_high --concurrency=2
+    env_file:
+      - ./Backend/.env
+    environment:
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,[::1],backend,B1270674,${LAN_HOST:-localhost}"
+      FRONTEND_URL: "http://${LAN_HOST:-localhost}:5173"
+      CORS_ALLOWED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
+      CSRF_TRUSTED_ORIGINS: "http://${LAN_HOST:-localhost}:5173,http://B1270674:5173,http://localhost:5173,http://127.0.0.1:5173"
+      DB_ENGINE: "postgresql"
+      DB_HOST: "db"
+      DB_PORT: "5432"
+      DB_SSLMODE: "disable"
+      MEDIA_ROOT: "gammes"
+      STATIC_ROOT: "staticfiles"
+      CELERY_BROKER_URL: "amqp://validation:validation_rabbitmq@rabbitmq:5672//"
+      CELERY_RESULT_BACKEND: "redis://redis:6379/1"
+      REDIS_CACHE_URL: "redis://redis:6379/2"
+      CELERY_EMAIL_ASYNC: "false"
+      CELERY_LOGIN_EMAIL_ASYNC: "true"
+      CELERY_LOGIN_EMAIL_QUEUE: "email_high"
+      RUN_DJANGO_SETUP: "false"
     depends_on:
       db:
         condition: service_healthy
@@ -107,6 +158,7 @@ services:
       - backend_static:/app/staticfiles
 
   frontend:
+    restart: unless-stopped
     build:
       context: ./Frontend
       args:
@@ -120,7 +172,6 @@ services:
 
 volumes:
   postgres_data:
-  # Conserved so an existing SQLite volume is not removed accidentally.
   backend_db:
   backend_media:
   backend_static:

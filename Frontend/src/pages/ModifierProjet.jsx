@@ -133,7 +133,7 @@ const ModifierProjet = () => {
     });
 
     const payload = {
-      nom_projet: project.nom,
+      nom_projet: project.nom.trim(),
       nombre_vehicules: vehicules.length,
       architectures_ids: project.architecture
         ? [Number(project.architecture)]

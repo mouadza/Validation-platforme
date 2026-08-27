@@ -8,6 +8,7 @@ const SESSION_KEYS = [
   "activeRole",
   "selected_project_id",
   "selected_project_name",
+  "copilot_active_gamme_id",
 ];
 
 export const saveAuthTokens = ({ access, refresh }) => {

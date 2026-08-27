@@ -1,0 +1,140 @@
+\documentclass[a4paper,10.8pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{latexsym,xcolor,float,ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig,tabularx,titlesec,geometry,marvosym,verbatim,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr,multicol,graphicx,cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+\setlength{\multicolsep}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.25cm,top=0.5cm,right=1.25cm,bottom=0.5cm}
+\definecolor{darkblue}{HTML}{0A355B}
+\tcbset{frame code={},center title,left=0pt,right=0pt,top=0pt,bottom=0pt,
+colback=darkblue!10,colframe=white,width=\dimexpr\textwidth\relax,boxsep=2pt,arc=0pt,outer arc=0pt}
+\urlstyle{same}\raggedright\setlength{\tabcolsep}{0in}
+\titleformat{\section}
+  {\vspace{-10pt}\scshape\raggedright\large\color{darkblue}}{}{0em}{}[\color{darkblue}\titlerule \vspace{-4pt}]
+
+\newcommand{\resumeSubheading}[4]{\vspace{0.5pt}\item
+\begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textit{\footnotesize{#2}}\\
+\textit{\footnotesize{#3}} & \footnotesize{#4}
+\end{tabular*}\vspace{-2.4mm}}
+\newcommand{\resumePOR}[3]{\vspace{0.1pt}\item
+\begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+\end{tabular*}\vspace{-4mm}}
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=2mm,topsep=0pt,itemsep=1.5pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{1mm}}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3.5ex,rightmargin=2ex,noitemsep,labelsep=1.2mm,itemsep=0.2mm]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{-0.8mm}}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.6mm,topsep=0pt]}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-1mm}}
+
+\begin{document}\fontfamily{cmr}\selectfont
+
+% ---------- ENTÊTE ----------
+\noindent
+\begin{minipage}[c]{0.20\textwidth}
+  \begin{flushleft}
+    \begin{tikzpicture}
+      \draw[darkblue,line width=1pt] (0,0) circle (1.1cm);
+      \clip (0,0) circle (1.1cm);
+      \node at (0,0) {\includegraphics[width=2.2cm,height=2.2cm]{profile.png}};
+    \end{tikzpicture}
+  \end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.60\textwidth}
+  \centering
+  {\LARGE\bfseries\color{darkblue} MOUAD ZAOUIA}\par
+  \vspace{3pt}
+  {\large\bfseries Ingénieur Informatique Junior}\par
+  \vspace{3pt}
+  \small
+  Casablanca, Maroc \quad\textbullet\quad +212 670-295382\par
+  \vspace{1pt}
+  \href{mailto:mouad.zaouia@outlook.com}{mouad.zaouia@outlook.com}
+  \quad\textbullet\quad
+  \href{https://linkedin.com/in/mouadzaouia}{LinkedIn}
+  \quad\textbullet\quad
+  \href{https://github.com/mouadza}{GitHub}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.15\textwidth}
+  \begin{flushright}
+    \includegraphics[width=1.7cm]{qrcode.png}
+  \end{flushright}
+\end{minipage}
+\vspace{4pt}
+
+% ---------- PROFIL ----------
+\section{\textbf{Profil}}
+\resumeSubHeadingListStart
+\item[] \small Élève-ingénieur en dernière année d'Informatique et Réseaux (diplôme prévu en 2026), actuellement en stage PFE chez Stellantis. Expérience en développement logiciel, intégration de services, gestion de données et préparation au déploiement. Familiarisé avec Python, Java, C\#, PostgreSQL, Docker, Nginx, Git et les outils de messaging. Rigoureux, curieux et orienté qualité, je recherche un poste junior en informatique. Disponible à partir du 1\textsuperscript{er} septembre 2026.
+\resumeSubHeadingListEnd
+
+% ---------- EXPÉRIENCES ----------
+\section{\textbf{Expériences professionnelles}}
+\resumeSubHeadingListStart
+\resumeSubheading{Stagiaire PFE Développement logiciel | Stellantis}{Mars 2026 -- Présent}{Casablanca}{Stage en cours}
+\resumeItemListStart
+  \item Conception et développement d'une plateforme de gestion et de validation de gammes techniques pour des administrateurs, responsables projet et validateurs.
+  \item Développement et sécurisation d'API REST avec Python, Django REST Framework et JWT ; intégration avec une base PostgreSQL.
+  \item Mise en place de traitements asynchrones avec Celery, RabbitMQ et Redis, puis conteneurisation de la solution avec Docker et Nginx.
+  \item Contribution aux tests, à la résolution d'incidents, à la documentation technique et à la préparation du déploiement.
+\resumeItemListEnd
+\resumeSubheading{Stagiaire IA \& Vision par ordinateur | UXVCenter}{Juillet 2025 -- Août 2025}{À distance}{}
+\resumeItemListStart
+  \item Développement d'un système d'analyse de mouvements atteignant 92\% de précision pour la détection de postures telles que les squats et les sauts.
+  \item Optimisation de TensorFlow pour une classification en temps réel avec une latence inférieure à 50 ms, puis intégration à un tableau de bord WPF.
+\resumeItemListEnd
+\resumeSubheading{Stagiaire Développement logiciel | OCP}{Août 2024}{Benguerir}{}
+\resumeItemListStart
+  \item Digitalisation du processus de gestion des permanences à travers une solution automatisée de gestion des données et des utilisateurs.
+  \item Conception d'un algorithme de rotation équitable réduisant de 80\% le temps de planification, avec tests et livraison en environnement Agile.
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+% ---------- FORMATION ----------
+\section{\textbf{Formation}}
+\resumeSubHeadingListStart
+\resumeSubheading{EMSI -- École Marocaine des Sciences de l'Ingénieur}{2023 -- 2026}{Cycle d'ingénierie Informatique et Réseaux (MIAGE) -- Diplôme prévu en 2026}{Marrakech}
+\resumeSubheading{EMSI -- Cycle préparatoire intégré}{2021 -- 2023}{Informatique et Réseaux}{Marrakech}
+\resumeSubheading{Lycée De Shaheed Saleh Serghini}{2020 -- 2021}{Baccalauréat international, Sciences physiques}{Benguerir}
+\resumeSubHeadingListEnd
+
+% ---------- COMPÉTENCES ----------
+\section{\textbf{Compétences techniques}}
+\resumeHeadingSkillStart
+\item \textbf{Développement :} Python, Java, C\#, JavaScript, C++ ; programmation orientée objet, API REST et algorithmique
+\item \textbf{Infrastructure applicative :} Docker, Nginx, Celery, RabbitMQ, Redis ; conteneurisation, services asynchrones et préparation au déploiement
+\item \textbf{Bases de données \& infrastructure :} Oracle DBA, PostgreSQL, MySQL, SQL Server, SQLite ; administration et gestion de bases de données relationnelles
+\item \textbf{Outils \& pratiques :} Git/GitHub, CI/CD, tests, débogage, documentation technique, Agile (Scrum)
+\item \textbf{Frameworks \& technologies :} Django, Django REST Framework, Spring Boot, .NET, React.js, WPF
+\item \textbf{IA / Data :} TensorFlow, Scikit-learn, Pandas, NumPy, OpenCV
+\resumeHeadingSkillEnd
+
+% ---------- CERTIFICATIONS ----------
+\section{\textbf{Certifications sélectionnées}}
+\resumeSubHeadingListStart
+\resumePOR{\href{https://coursera.org/share/7b5b3fb1454c62064582c8aa615ad5f7}{Software Design and Project Management}}{}{University of Alberta}
+\resumePOR{\href{https://coursera.org/share/b2cd88d58a85a5dd46349b6fd73b8479}{Java -- Object-Oriented Programming}}{}{Duke University}
+\resumePOR{\href{https://coursera.org/share/4abdb09aa16f9589bfc7cbf27fe9d4f2}{Programmation orientée objet (C++)}}{}{University of Colorado}
+\resumeSubHeadingListEnd
+
+% ---------- LANGUES ----------
+\section{\textbf{Langues \& Centres d'intérêt}}
+\resumeSubHeadingListStart
+\item \small \textbf{Langues :} Arabe (maternelle), Français (courant), Anglais (professionnel)
+\item \small \textbf{Centres d'intérêt :} Technologies, coding, football, musique et photographie
+\resumeSubHeadingListEnd
+
+\end{document}

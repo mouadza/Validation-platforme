@@ -1,0 +1,159 @@
+\documentclass[a4paper,10.8pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{latexsym,xcolor,float,ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig,tabularx,titlesec,geometry,marvosym,verbatim,enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr,multicol,graphicx,cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+
+\setlength{\multicolsep}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.25cm,top=0.5cm,right=1.25cm,bottom=0.5cm}
+\definecolor{darkblue}{HTML}{0A355B}
+\tcbset{frame code={},center title,left=0pt,right=0pt,top=0pt,bottom=0pt,
+colback=darkblue!10,colframe=white,width=\dimexpr\textwidth\relax,boxsep=2pt,arc=0pt,outer arc=0pt}
+\urlstyle{same}\raggedright\setlength{\tabcolsep}{0in}
+\titleformat{\section}
+  {\vspace{-10pt}\scshape\raggedright\large\color{darkblue}}{}{0em}{}[\color{darkblue}\titlerule \vspace{-4pt}]
+
+\newcommand{\resumeSubheading}[4]{\vspace{0.5pt}\item
+\begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textit{\footnotesize{#2}}\\
+\textit{\footnotesize{#3}} & \footnotesize{#4}
+\end{tabular*}\vspace{-2.4mm}}
+
+\newcommand{\resumeProject}[4]{\vspace{0.5pt}\item
+\begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1} & \textit{\footnotesize{#3}}\\
+\footnotesize{\textit{#2}} & \footnotesize{#4}
+\end{tabular*}\vspace{-2.4mm}}
+
+\newcommand{\resumePOR}[3]{\vspace{0.1pt}\item
+\begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+\textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
+\end{tabular*}\vspace{-4mm}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=2mm,topsep=0pt,itemsep=1.5pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{1mm}}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3.5ex,rightmargin=2ex,noitemsep,labelsep=1.2mm,itemsep=0.2mm]\small}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{-0.8mm}}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.6mm,topsep=0pt]}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-1mm}}
+
+\begin{document}\fontfamily{cmr}\selectfont
+
+% ---------- ENTÊTE ----------
+\noindent
+\begin{minipage}[c]{0.20\textwidth}
+  \begin{flushleft}
+    \begin{tikzpicture}
+      \draw[darkblue,line width=1pt] (0,0) circle (1.1cm);
+      \clip (0,0) circle (1.1cm);
+      \node at (0,0) {\includegraphics[width=2.2cm,height=2.2cm]{profile.png}};
+    \end{tikzpicture}
+  \end{flushleft}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.60\textwidth}
+  \centering
+  {\LARGE\bfseries\color{darkblue} MOUAD ZAOUIA}\par
+  \vspace{3pt}
+  {\large\bfseries Software Engineer Junior -- C++ / Python / Computer Vision}\par
+  \vspace{3pt}
+  \small
+  Casablanca, Maroc \quad\textbullet\quad +212 670-295382\par
+  \vspace{1pt}
+  \href{mailto:mouad.zaouia@outlook.com}{mouad.zaouia@outlook.com}
+  \quad\textbullet\quad
+  \href{https://linkedin.com/in/mouadzaouia}{LinkedIn}
+  \quad\textbullet\quad
+  \href{https://github.com/mouadza}{GitHub}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.15\textwidth}
+  \begin{flushright}
+    \includegraphics[width=1.7cm]{qrcode.png}
+  \end{flushright}
+\end{minipage}
+\vspace{4pt}
+
+% ---------- PROFIL ----------
+\section{\textbf{Profil}}
+\resumeSubHeadingListStart
+\item[] \small Élève-ingénieur en dernière année d'Informatique et Réseaux (diplôme prévu en 2026), actuellement en stage PFE chez Stellantis. Formé à la programmation orientée objet en C++ et expérimenté en Python, algorithmique, vision par ordinateur et traitement temps réel. Habitué à concevoir, tester et documenter des solutions logicielles en équipe avec Git et Docker. Souhaite contribuer au développement de logiciels robustes pour les systèmes de conduite autonome. Disponible à partir du 1\textsuperscript{er} septembre 2026.
+\resumeSubHeadingListEnd
+
+% ---------- EXPÉRIENCES ----------
+\section{\textbf{Expériences professionnelles}}
+\resumeSubHeadingListStart
+
+\resumeSubheading{Stagiaire PFE Software / Full-Stack | Stellantis}{Mars 2026 -- Présent}{Casablanca}{Stage en cours}
+\resumeItemListStart
+    \item Conception et développement d'une plateforme de gestion et de validation de gammes techniques pour des administrateurs, responsables projet et validateurs.
+    \item Développement d'API REST sécurisées avec Python et Django REST Framework ; conception d'une interface React et intégration de PostgreSQL.
+    \item Mise en place de traitements asynchrones avec Celery, RabbitMQ et Redis, puis conteneurisation avec Docker et Nginx.
+    \item Contribution aux tests, à l'analyse et à la résolution d'incidents, à la documentation technique et à la préparation du déploiement.
+\resumeItemListEnd
+
+\resumeSubheading{Stagiaire IA \& Vision par ordinateur | UXVCenter}{Juillet 2025 -- Août 2025}{À distance}{}
+\resumeItemListStart
+    \item Développement d'un pipeline d'analyse de mouvements atteignant 92\% de précision pour la détection de postures telles que les squats et les sauts.
+    \item Optimisation d'un modèle TensorFlow pour une classification en temps réel avec une latence inférieure à 50 ms, puis intégration à une application WPF.
+\resumeItemListEnd
+
+\resumeSubheading{Stagiaire Développement logiciel | OCP}{Août 2024}{Benguerir}{}
+\resumeItemListStart
+    \item Digitalisation du processus de gestion des permanences à travers une solution logicielle Full-Stack automatisée.
+    \item Conception d'un algorithme de rotation équitable réduisant de 80\% le temps de planification, avec tests et livraison en environnement Agile.
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+% ---------- PROJET PERTINENT ----------
+\section{\textbf{Projet académique pertinent}}
+\resumeSubHeadingListStart
+\resumeProject{Smart Attendance -- Vision par ordinateur}{Reconnaissance faciale et pointage automatique}{}{
+\textit{Python, OpenCV, Deep Learning, SQLite}}
+\resumeItemListStart
+    \item Conception d'un pipeline de détection et d'identification faciale avec enregistrement des résultats et génération automatisée de rapports.
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+% ---------- FORMATION ----------
+\section{\textbf{Formation}}
+\resumeSubHeadingListStart
+\resumeSubheading{EMSI -- École Marocaine des Sciences de l'Ingénieur}{2023 -- 2026}{Cycle d'ingénierie Informatique et Réseaux (MIAGE) -- Diplôme prévu en 2026}{Marrakech}
+\resumeSubheading{EMSI -- Cycle préparatoire intégré}{2021 -- 2023}{Informatique et Réseaux}{Marrakech}
+\resumeSubheading{Lycée De Shaheed Saleh Serghini}{2020 -- 2021}{Baccalauréat international, Sciences physiques}{Benguerir}
+\resumeSubHeadingListEnd
+
+% ---------- COMPÉTENCES ----------
+\section{\textbf{Compétences techniques}}
+\resumeHeadingSkillStart
+\item \textbf{Programmation :} C++ (POO), Python, Java, C\#, JavaScript ; structures de données et algorithmique
+\item \textbf{IA / Vision :} OpenCV, TensorFlow, Scikit-learn, NumPy, Pandas ; traitement et classification en temps réel
+\item \textbf{Software Engineering :} programmation orientée objet, API REST, tests, débogage, documentation technique, Agile (Scrum)
+\item \textbf{Outils \& plateformes :} Git/GitHub, Docker, CI/CD, PostgreSQL, MySQL, SQL Server, SQLite
+\item \textbf{Frameworks :} Django REST Framework, React.js, Spring Boot, .NET, WPF
+\resumeHeadingSkillEnd
+
+% ---------- CERTIFICATIONS ----------
+\section{\textbf{Certifications sélectionnées}}
+\resumeSubHeadingListStart
+\resumePOR{\href{https://coursera.org/share/4abdb09aa16f9589bfc7cbf27fe9d4f2}{Programmation orientée objet (C++)}}{}{University of Colorado}
+\resumePOR{\href{https://coursera.org/share/7b5b3fb1454c62064582c8aa615ad5f7}{Software Design and Project Management}}{}{University of Alberta}
+\resumePOR{\href{https://coursera.org/share/b2cd88d58a85a5dd46349b6fd73b8479}{Java -- Object-Oriented Programming}}{}{Duke University}
+\resumeSubHeadingListEnd
+
+% ---------- LANGUES ----------
+\section{\textbf{Langues}}
+\resumeSubHeadingListStart
+\item \small \textbf{Arabe :} langue maternelle \quad\textbullet\quad \textbf{Français :} courant \quad\textbullet\quad \textbf{Anglais :} professionnel
+\resumeSubHeadingListEnd
+
+\end{document}
